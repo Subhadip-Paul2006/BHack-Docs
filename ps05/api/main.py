@@ -12,7 +12,7 @@ from fastapi import FastAPI
 from ps05 import __version__
 from ps05.api.routers import all_routers
 from ps05.db.session import dispose_engine
-from ps05.logging_setup import configure_logging
+from ps05.infra.api_logging import configure_logging
 from ps05.settings import get_settings
 
 

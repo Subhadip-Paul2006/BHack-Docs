@@ -2034,6 +2034,9 @@ The project architecture is finalized; core foundation artifacts and behavioral 
 
 ---
 
+### Current Python package layout
+
+The installable `ps05/` package lives at the repository root (there is no `src/` tree in the current implementation). `ps05.api.cases` owns case routes and schemas; `ps05.api.routers` registers routes and preserves its existing case exports. `ps05.infra.api_logging` owns API logging configuration, with `ps05.logging_setup` retained as a compatibility import. `ps05.core` owns workflow orchestration, `ps05.shared` owns evidence-stream and integrity contracts, `ps05.db` owns persistence, and `ps05.engines` owns the implemented forensic adapters. VISTA's five engine packages and the cross-cutting VSCR package are separate; several VISTA engine packages are still scaffolds.
 ## 7. Installation & Setup
 
 ### Prerequisites
@@ -2078,7 +2081,7 @@ pytest tests/integration
 
 # Run code style and lint checks
 ruff check .
-mypy src
+mypy ps05
 ```
 
 ### Starting the Platform (Planned Core Service)
