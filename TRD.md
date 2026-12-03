@@ -146,6 +146,8 @@ flowchart TB
 
 ## 3. Repository & Package Architecture
 
+> **Current implementation layout (2026-12):** The installable `ps05/` package is at the repository root. The tree below is a target architecture and includes specified modules that have not been implemented. In the current package, `ps05.api.cases` owns case endpoints, `ps05.api.routers` registers routers and keeps compatibility exports, and `ps05.infra.api_logging` owns the API logging setup with `ps05.logging_setup` retained as a compatibility import. The existing `ps05.engines.vista` five-engine boundaries remain canonical; some are scaffolds. See the package files and `PHASES.md` for implementation status.
+
 The platform follows a clean, modular monolith architecture with strict layer separation, preventing cyclic imports and ensuring independent testability of all forensic engines:
 
 ```
