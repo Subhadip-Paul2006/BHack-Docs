@@ -240,8 +240,8 @@ def build_default_registry() -> EngineRegistry:
     from each binding's adapter via ``ps05.engines.base.make_task``.
     """
     from .cchdf import CCHDFOrchestrator
-    from .cmms import CMMSAdapter
-    from .ontf import ONTFAdapter
+    from .cmms import CmmsProvenanceGraphEngine, CMMSAdapter
+    from .ontf import OntfPcapStreamBridgeEngine
     from .triage import TriageAdapter
 
     registry = EngineRegistry()
@@ -251,9 +251,11 @@ def build_default_registry() -> EngineRegistry:
         elif desc.engine_id == "triage":
             adapter = TriageAdapter()
         elif desc.engine_id == "cmms":
-            adapter = CMMSAdapter()
+            # Rank 07: CmmsProvenanceGraphEngine supersedes CMMSAdapter while
+            # preserving the legacy cmms_metadata_snapshot category.
+            adapter = CmmsProvenanceGraphEngine()
         elif desc.engine_id == "ontf":
-            adapter = ONTFAdapter()
+            adapter = OntfPcapStreamBridgeEngine()
         else:  # pragma: no cover - exhaustiveness guard for future canonical rows
             raise EngineRegistrationError(f"no adapter bound for {desc.engine_id!r}")
         registry.register(desc, adapter)

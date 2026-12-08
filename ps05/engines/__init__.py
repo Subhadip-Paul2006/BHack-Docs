@@ -47,7 +47,7 @@ from .base import (
 )
 from .cchdf import CCHDFOrchestrator, CCHDF_DESCRIPTOR, build_cchdf_stage_task
 from .cmms import CMMSAdapter, CMMS_DESCRIPTOR
-from .ontf import ONTFAdapter, ONTF_DESCRIPTOR
+from .ontf import OntfPcapStreamBridgeEngine, ONTF_DESCRIPTOR
 from .registry import (
     CANONICAL_DESCRIPTORS,
     EngineBinding,
@@ -77,7 +77,7 @@ __all__ = [
     "Finding",
     "FindingStatus",
     "ForensicTaskError",
-    "ONTFAdapter",
+    "OntfPcapStreamBridgeEngine",
     "ONTF_DESCRIPTOR",
     "RunContext",
     "TRIAGE_DESCRIPTOR",
