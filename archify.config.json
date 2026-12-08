@@ -9,12 +9,26 @@
     "report_title": "PS-05 Forensic Analysis & Integrity Verification Dossier",
     "output_dir": "dist/reports",
     "theme": "forensic-dark",
+    "subsystems": [
+      "CEIPL",
+      "CMMS",
+      "VSCR",
+      "VISTA",
+      "AURAS",
+      "AIF",
+      "ONTF",
+      "CSTV",
+      "UFREDF"
+    ],
     "diagram_types": [
       "evidence-provenance",
       "multimodal-timeline",
       "signal-spectrogram",
       "error-level-analysis",
-      "cctv-frame-cadence"
+      "cctv-frame-cadence",
+      "vscr-source-classification",
+      "shared-vre-pipeline",
+      "cctv-temporal-integrity"
     ],
     "trust_boundary": {
       "host_fs_direct_access": false,

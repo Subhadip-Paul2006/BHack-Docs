@@ -186,8 +186,55 @@ class IsoBmffAtomNode(BaseModel):
     is_container: bool = False             # True for moov/trak/mdia/minf/stbl/udta/meta/edts
     slack_bytes: int = 0                   # free/skip box size accounted here
 
-    def canonical_fingerprint(self) -> str:  # deterministic SHA-256 over serialized tree
-        ...
+    def canonical_fingerprint(self) -> str:
+        """Deterministic SHA-256 over the canonical serialized atom tree.
+
+        Serialization follows the RFC 8785 canonical-JSON spirit: keys are
+        emitted in lexicographic order, child boxes are sorted by
+        ``(box_type, offset)`` so the fingerprint is independent of parse
+        order, and every field that influences provenance is included — box
+        ordering sequence, depth, brands, handler, ``elst`` entries and slack
+        accounting. Numeric values are emitted as their plain JSON
+        representation so the digest is stable across runs and across
+        processes (REQ-R07-008, REQ-R07-018).
+        """
+        import hashlib
+        import json
+
+        def serialize(node: "IsoBmffAtomNode", depth: int) -> dict:
+            payload: dict = {
+                "box_type": node.box_type,
+                "depth": depth,
+                "offset": node.offset,
+                "size": node.size,
+                "header_size": node.header_size,
+                "handler_name": node.handler_name,
+                "brand_tags": sorted(node.brand_tags),
+                "elst_entries": [
+                    {
+                        "segment_duration": entry.get("segment_duration"),
+                        "media_time": entry.get("media_time"),
+                        "media_rate_integer": entry.get("media_rate_integer"),
+                    }
+                    for entry in node.elst_entries
+                ],
+                "is_container": node.is_container,
+                "slack_bytes": node.slack_bytes,
+            }
+            if node.children:
+                payload["children"] = [
+                    serialize(child, depth + 1)
+                    for child in sorted(node.children, key=lambda c: (c.box_type, c.offset))
+                ]
+            return payload
+
+        canonical = json.dumps(
+            serialize(self, 0),
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+        )
+        return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 ```
 
 ### 3.2 `JpegStructureProfile`
