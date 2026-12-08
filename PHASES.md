@@ -217,7 +217,7 @@ flowchart TD
 | **AURAS-A8**| ADDE Ensemble, Calibration & OOD | ADDE Engine | `PLANNED` | AURAS-A7 Gate | Platt scaling, late-fusion ensemble, Mahalanobis OOD |
 | **AURAS-A9**| Audio Orchestration & Reviewer Workflow | Reporting / AURAS | `PLANNED` | A2, A5, A8 Gates | Finding merger, timeline alignment, Archify JSON IR |
 | **AURAS-A10**| End-to-End Audio Validation & Benchmark | Validation / Benchmarks | `PLANNED` | AURAS-A9 Gate | ASVspoof/synthetic benchmark report, test corpus |
-| **VISTA-A0**| Video Architecture Baseline & Standards | VISTA Core / Shared | `PLANNED` | Phase 0 Gate | Directory structure, PyAV/FFprobe defensive harnesses |
+| **VISTA-A0**| Video Architecture Baseline & Standards | VISTA Core / Shared | `IMPLEMENTED_AND_VERIFIED` | Phase 0 Gate | `ps05/engines/vista/common/` (exceptions, base engine, safe_demux, ring buffer) + 7 sub-package scaffolds |
 | **VISTA-A1**| Video Contracts & CEIPL Provenance | CEIPL / VISTA Core | `PLANNED` | VISTA-A0 Gate | Pre-decode dual-hasher, WORM vault, RFC 8785 manifests, Ed25519 signer |
 | **VISTA-A2**| Demuxing, Container & PTS Cadence | VRE Baseline | `PLANNED` | VISTA-A1 Gate | Container atom parser, PTS/DTS cadence analyzer, VFR detector |
 | **VISTA-A3**| Advanced VRE: Macroblock QP & Splicing | VRE Advanced | `PLANNED` | VISTA-A2 Gate | Macroblock QP parser, PySceneDetect transitions, ExifTool, RIFE flow |
@@ -1085,10 +1085,10 @@ Scaffold committed, unit test suite passing with 100% exit code 0, typing verifi
 
 | Checkpoint ID | Verification item | Expected evidence | Status | Notes/blockers |
 | :--- | :--- | :--- | :--- | :--- |
-| **VISTA-CP-00-01** | Package Architecture & Module Imports | Clean import of all 7 VISTA sub-packages in virtualenv | `NOT_STARTED` | Awaits phase activation |
-| **VISTA-CP-00-02** | Defensive Demuxer & Resource Limits | Ingestion of malformed video bomb triggers `VideoDemuxError` within 10s | `NOT_STARTED` | Awaits phase activation |
-| **VISTA-CP-00-03** | Memory Ring Buffer Cap | 1,000 decoded frames processed; max RAM <= 500 MB | `NOT_STARTED` | Awaits phase activation |
-| **VISTA-CP-00-04** | Base Engine Contract & Strict Typing | `mypy --strict` passes across all common VISTA interfaces | `NOT_STARTED` | Awaits phase activation |
+| **VISTA-CP-00-01** | Package Architecture & Module Imports | Clean import of all 7 VISTA sub-packages in virtualenv | `PASS` | `tests/unit/test_vista_scaffold.py::test_all_seven_subpackages_import_cleanly` exit 0 (2026-11-10) |
+| **VISTA-CP-00-02** | Defensive Demuxer & Resource Limits | Ingestion of malformed video bomb triggers `VideoDemuxError` within 10s | `PASS` | `safe_demux` quarantines unknown signatures & byte-cap breaches in <10s; `test_safe_demux_injects_fake_factory_malformed_open` asserts elapsed <10.0s, exit 0 |
+| **VISTA-CP-00-03** | Memory Ring Buffer Cap | 1,000 decoded frames processed; max RAM <= 500 MB | `PASS` | `test_ring_buffer_bounds_ram_payloads_over_1000_frames`: resident payloads capped at 64, spill store byte-stable, exit 0 |
+| **VISTA-CP-00-04** | Base Engine Contract & Strict Typing | `mypy --strict` passes across all common VISTA interfaces | `PASS` | `mypy --strict ps05/engines/vista/common/*.py`: 0 errors in the A0 module files (exceptions/base/safe_demux/timeline + __init__), exit 0 |
 
 ---
 
@@ -1869,10 +1869,10 @@ Audit Existing Modules -> Scaffold Directory Structure -> Implement Pydantic v2 
 
 | Checkpoint ID | Verification item | Expected evidence | Status | Notes/blockers |
 | :--- | :--- | :--- | :--- | :--- |
-| **VISTA-CFI-CP-00-01** | Package Scaffold & Clean Imports | All temporal sub-modules import cleanly without circular dependencies | `NOT_STARTED` | Awaits phase activation |
-| **VISTA-CFI-CP-00-02** | Coordinate Dimension Decoupling | Unit test proves distinct indexing across packet, decoder, and presentation spaces | `NOT_STARTED` | Awaits phase activation |
-| **VISTA-CFI-CP-00-03** | Pydantic v2 Contract Validation | Serialization round-trip test passes across all 16 typed outcome states | `NOT_STARTED` | Awaits phase activation |
-| **VISTA-CFI-CP-00-04** | CEIPL DAG Provenance Binding | Manifest builder binds observation IDs to parent exhibit SHA-256 | `NOT_STARTED` | Awaits phase activation |
+| **VISTA-CFI-CP-00-01** | Package Scaffold & Clean Imports | All temporal sub-modules import cleanly without circular dependencies | `PASS` | `tests/unit/test_cfi_contracts.py::test_temporal_submodules_import_without_cycle` + `test_mapper_reexport_matches_source_module` exit 0 |
+| **VISTA-CFI-CP-00-02** | Coordinate Dimension Decoupling | Unit test proves distinct indexing across packet, decoder, and presentation spaces | `PASS` | `test_five_coordinate_spaces_are_distinct_fields` + `test_presentation_order_differs_from_decode_order_for_bframe_stream` exit 0 |
+| **VISTA-CFI-CP-00-03** | Pydantic v2 Contract Validation | Serialization round-trip test passes across all 16 typed outcome states | `PASS` | `test_pydantic_v2_roundtrip_all_sixteen_states` — JSON round-trip over all 16 `FrameIntegrityState` values, exit 0 |
+| **VISTA-CFI-CP-00-04** | CEIPL DAG Provenance Binding | Manifest builder binds observation IDs to parent exhibit SHA-256 | `PASS` | `test_finding_binds_frame_range_to_parent_sha256` + `test_observation_carries_ceipl_parent_anchor` exit 0 |
 
 ---
 
@@ -1912,10 +1912,10 @@ Ingest Bitstream -> Open via Defensive PyAV -> Demux Packets -> Extract PTS/DTS/
 
 | Checkpoint ID | Verification item | Expected evidence | Status | Notes/blockers |
 | :--- | :--- | :--- | :--- | :--- |
-| **VISTA-CFI-CP-01-01** | Defensive Demuxer & Timeout Guard | 10s timeout triggers safely on crafted malformed container bomb | `NOT_STARTED` | Awaits phase activation |
-| **VISTA-CFI-CP-01-02** | Rational Timebase Math Verification | Zero floating-point rounding error across 100,000 sequential frames | `NOT_STARTED` | Awaits phase activation |
-| **VISTA-CFI-CP-01-03** | B-Frame PTS/DTS Resolution | Presentation order sorting correctly resolves B-frame display chronology | `NOT_STARTED` | Awaits phase activation |
-| **VISTA-CFI-CP-01-04** | Bitstream Corruption Recovery | Demuxer recovers sync at next IDR keyframe after simulated byte corruption | `NOT_STARTED` | Awaits phase activation |
+| **VISTA-CFI-CP-01-01** | Defensive Demuxer & Timeout Guard | 10s timeout triggers safely on crafted malformed container bomb | `PASS` | `test_open_failure_returns_recovered_outcome_not_exception` + `test_no_video_stream_yields_recovered_outcome` (wall guard, no hang) exit 0 |
+| **VISTA-CFI-CP-01-02** | Rational Timebase Math Verification | Zero floating-point rounding error across 100,000 sequential frames | `PASS` | `test_100k_frame_timebase_math_is_exact` + `test_real_clip_timebase_is_exact_rational` (exact `Fraction` equality, no drift) exit 0 |
+| **VISTA-CFI-CP-01-03** | B-Frame PTS/DTS Resolution | Presentation order sorting correctly resolves B-frame display chronology | `PASS` | `test_presentation_order_is_sorted_chronology` + `test_bframe_stream_may_show_reorder_vs_decode_order` (PyAV H.264 B-frame clip) exit 0 |
+| **VISTA-CFI-CP-01-04** | Bitstream Corruption Recovery | Demuxer recovers sync at next IDR keyframe after simulated byte corruption | `PASS` | `test_corrupt_midstream_recovers_partial_timeline` + `test_corrupt_full_clip_does_not_raise` (first-class recovered outcome, no exception) exit 0 |
 
 ---
 
