@@ -2234,6 +2234,7 @@ Refer to [PHASES.md](PHASES.md) for full phase gates and definitions of done:
 - [archify.config.json](archify.config.json) — Archify JSON IR and report configuration
 - [pyproject.toml](pyproject.toml) — Project packaging and dependency manifest
 - [.env.example](.env.example) — Documented configuration template
+- [docs/INDEX.md](docs/INDEX.md) — Master 24-Rank Documentation Registry & Traceability Map (96 Markdown specifications across 4 Waves, Ranks 01–24)
 
 ---
 
@@ -2416,5 +2417,27 @@ The platform can generate a structured certificate containing SHA-256 / SHA3-512
 | Integrated MVP demonstration | `PLANNED` | INT-A0..A1 (proposed this release) |
 | Web dashboard & examiner workbench | `PLANNED` | Phase 8 |
 | Air-gapped deployment package | `PLANNED` | Phase 9 |
+
+## 18. PS-04 Multimodal Misinformation & Deepfake Detection Extension (Wave 4 — Ranks 22–24)
+
+### 18.1 Extension overview
+
+The PS-04 extension adds three multimodal misinformation and deepfake detection ranks to the platform specification as Wave 4 (Ranks 22–24):
+
+| Rank | Codename | Focus |
+|---|---|---|
+| 22 | TextAuth-India | Multilingual AI-text & LLM forensics (conformal abstention) |
+| 23 | ClaimLock-OOC | Out-of-context multimodal claim verification (chronology / geospatial / semantic locks) |
+| 24 | MisinfoGraph-Verdict | Dual-axis Media Authenticity × Contextual Veracity verdict; mutation lineage DAG; CIB burst analysis |
+
+Full specifications: `docs/rank_22_text_llm_forensics/`, `docs/rank_23_ooc_multimodal_claim_verifier/`, `docs/rank_24_misinfo_campaign_verdict_graph/` — each with `readme.md`, `architecture.md`, `trd.md`, `implementation.md`.
+
+### 18.2 Integration points
+
+- Rank 22 → Rank 23 → Rank 24 form the Wave 4 misinformation pipeline; Rank 24 emits the dual-axis verdict without collapsing axes into a scalar score.
+- Rank 24 verdicts feed Rank 14 UFREDF Archify JSON IR for Section 63 BSA (2023) / Section 65B IEA courtroom dossier packaging, including the mandatory Section 63 BSA interpretive caveat.
+- Wave 4 operates under the platform air-gap invariant: zero network egress, zero socket calls, no remote model fetch.
+
+All relative links verified against files on disk.
 
 ---

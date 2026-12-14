@@ -5471,3 +5471,42 @@ gantt
 | **CCHDF-34** | § 23.8 | Case RAG & Isolation | TRD § 22.13 | CCHDF-A0 | `test_cchdf_rag_isolation.py` | `PLANNED` |
 | **CCHDF-35** | § 23.8 | Sec 63 BSA Schedules | TRD § 22.13 | CCHDF-A0 | `test_cchdf_bsa_schedule.py` | `PLANNED` |
 
+## 24. Multimodal Misinformation & Out-of-Context Verification Product Requirements (PS-04 Alignment — Ranks 22–24)
+
+### 24.1 Purpose
+
+This section specifies the product requirements for the PS-04 Multimodal Misinformation & Deepfake Detection extension, implemented as Wave 4 ranks 22–24 in `docs/rank_22_text_llm_forensics`, `docs/rank_23_ooc_multimodal_claim_verifier`, and `docs/rank_24_misinfo_campaign_verdict_graph`. It is additive to sections 1–23 and does not modify any pre-existing requirement.
+
+### 24.2 Personas
+
+- **Misinformation Analyst**: triages viral media claims, runs dual-axis verdict review, and dispositions findings as `CONFIRMED`, `REJECTED`, `INCONCLUSIVE`, or `NOT_REVIEWED`.
+- **Cyber Crime Investigator (CIB)**: reviews coordinated inauthentic behavior burst graphs and mutation lineage DAGs with non-attribution guardrails.
+- **Forensic Examiner (Indian Evidence Act)**: packages Section 63 BSA / Section 65B IEA dossiers via Rank 14 UFREDF Archify JSON IR.
+
+### 24.3 Functional Requirements
+
+- **R24-FR-01 (Text LLM forensics — Rank 22):** The system shall detect AI-generated and LLM-produced text in multilingual (including Indian English / Hinglish) inputs using TextAuth-India, with conformal abstention when confidence is below threshold; it shall never emit an unverified authenticity verdict.
+- **R24-FR-02 (Out-of-context verification — Rank 23):** The system shall verify claims against chronology, geospatial, and semantic locks (ClaimLock-OOC) and detect subtitle fabrication and context-stripped media re-uploads.
+- **R24-FR-03 (Dual-axis verdict — Rank 24):** The system shall compute an orthogonal 4×5 Media Authenticity × Contextual Veracity matrix producing six threat classifications; axes shall never be collapsed into a single scalar score (anti-averaging rule).
+- **R24-FR-04 (Mutation lineage DAG — Rank 24):** The system shall track claim mutation across media variants as a privacy-preserving lineage DAG.
+- **R24-FR-05 (CIB burst analysis — Rank 24):** The system shall flag coordinated inauthentic behavior bursts subject to minimum-evidence gates and non-attribution rules.
+- **R24-FR-06 (Statutory packaging — Ranks 14 / 24):** Rank 24 verdicts shall feed Rank 14 UFREDF Archify JSON IR for Section 63 BSA (2023) / Section 65B IEA courtroom dossier generation, including the mandatory Section 63 BSA interpretive caveat.
+
+### 24.4 Non-Functional Requirements
+
+- **R24-NFR-01:** Zero network egress for all Rank 22–24 inference; local models only (air-gap invariant).
+- **R24-NFR-02:** Dual-axis verdicts shall remain orthogonally resolvable; no scalar collapse in any UI, report, or IR field.
+- **R24-NFR-03:** Every derived verdict, DAG node, and burst report shall carry SHA-256 lineage to the original exhibit.
+
+### 24.5 Acceptance Criteria
+
+- **[AC-R24-01]** Rank 22 abstains on low-confidence text instead of guessing (verified by the pytest suite in `implementation.md`).
+- **[AC-R24-02]** Rank 23 produces chronology / geospatial / semantic lock results for a seeded out-of-context test fixture.
+- **[AC-R24-03]** Rank 24 renders a full 4×5 matrix with all six threat classifications and no scalar score field.
+- **[AC-R24-04]** Rank 24 → Rank 14 Archify JSON IR round-trips with Ed25519 signature and Section 63 BSA caveat present.
+- **[AC-R24-05]** All relative links in docs/INDEX.md and this section resolve to files on disk (read-only audit).
+
+### 24.6 Traceability
+
+Maps to docs/INDEX.md Wave 4 registry rows and to TRD § 24 (Wave 4 Extension Technical Contracts).
+
