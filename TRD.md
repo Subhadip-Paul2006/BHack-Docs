@@ -12925,3 +12925,35 @@ Because every adapter task re-opens its own cursor over the same immutable WORM 
 > **Note on scope of the § 22.1 fix:** only the orchestrator's execution model and stream contract change. The adapter *interfaces* themselves (`BaseConcealmentAdapter.analyze`'s signature) gain one parameter — an `EvidenceStreamHandle` + their own cursor, in place of a bare `BinaryIO` — and are updated in § 22.3–22.10 accordingly in the same pass. No adapter's forensic algorithm changes.
 
 ---
+
+## 24. Wave 4 Extension Technical Contracts (Ranks 22–24)
+
+### 24.1 Scope
+
+This section specifies the technical contracts for the PS-04 Wave 4 extension ranks 22–24. It is additive to sections 1–23 and does not modify any pre-existing contract. Full specifications live in `docs/rank_22_text_llm_forensics`, `docs/rank_23_ooc_multimodal_claim_verifier`, and `docs/rank_24_misinfo_campaign_verdict_graph`.
+
+### 24.2 Rank 22 — TextAuth-India (Text LLM Forensics)
+
+- **Input contract:** pre-validated text exhibit bytes with CEIPL hash baseline (SHA-256 + SHA3-512).
+- **Output contract:** AI-text likelihood with conformal prediction set, abstention flag, ESL fairness markers.
+- **Runtime:** local ONNX/safetensors only; air-gap invariant — zero socket calls, no remote model fetch.
+
+### 24.3 Rank 23 — ClaimLock-OOC (Out-of-Context Claim Verification)
+
+- **Input contract:** claim text, media exhibit, CEIPL lineage manifest.
+- **Output contract:** chronology lock, geospatial lock, semantic/subtitle fabrication lock; tier-1 refutation limits.
+
+### 24.4 Rank 24 — MisinfoGraph-Verdict (Dual-Axis Verdict & Mutation Lineage)
+
+- **Output contract:** orthogonal 4×5 Media Authenticity × Contextual Veracity matrix; six threat classifications; mutation lineage DAG; CIB burst report with non-attribution guardrails and mandatory Section 63 BSA interpretive caveat.
+- **Anti-averaging rule:** axes are never collapsed into a scalar score; no scalar field appears in any verdict, report, or IR serialization.
+
+### 24.5 Integration with Rank 14 (UFREDF Archify IR)
+
+Rank 24 verdict objects serialize into Rank 14 Archify JSON IR (RFC 8785 canonical JSON) for Section 63 BSA (2023) / Section 65B IEA dossier packaging, including Ed25519 signatures and Merkle custody anchoring.
+
+### 24.6 Legal Safeguards
+
+- Section 63 BSA interpretive caveat is mandatory on every Rank 24 verdict.
+- Non-attribution guardrails apply to CIB burst analysis; no attribution without minimum-evidence gate.
+- AI-text detection results are never admitted as standalone authenticity evidence.

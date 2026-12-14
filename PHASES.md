@@ -8668,4 +8668,38 @@ Every Cross-Channel Concealment & Hidden-Data Forensics requirement (`CCHDF-01` 
 | **CCHDF-34** | Case RAG Prompt-Injection Defensive Isolation | PRD §23.8 | TRD §22.13 | **CCHDF-A0** | `CCHDF-CP-00-04` | `<untrusted_evidence_data>` boundary tags enclose all evidence | `PLANNED` | `CCHDF-A0` |
 | **CCHDF-35** | Section 63 BSA Technical Schedule Generation | PRD §23.8 | TRD §22.13 | **CCHDF-A0** | `CCHDF-CP-00-01` | Statutory certificates generated with scientific methodology annexures | `PLANNED` | `CCHDF-A0`, UFREDF-A7 |
 
+## 27. Wave 4 / Documentation Phase Extension (Ranks 22–24 — PS-04 Multimodal Misinformation Integration)
+
+### 27.1 Scope
+
+This phase documents the Wave 4 (Ranks 22–24) PS-04 extension — TextAuth-India, ClaimLock-OOC, MisinfoGraph-Verdict — as a documentation-only addition to the 24-rank registry (`docs/INDEX.md`) with additive sections in README.md (§ 18), PRD.md (§ 24), and TRD.md (§ 24). No application code is created or modified by this phase.
+
+### 27.2 Phase playbook
+
+**Entry criterion:** Rank 22–24 `readme.md`, `architecture.md`, `trd.md`, `implementation.md` exist in `docs/` with zero placeholder tokens.
+
+**Steps:**
+1. Create `docs/INDEX.md` Master 24-Rank Documentation Registry & Traceability Map.
+2. Add `docs/INDEX.md` link to README.md § 11 Canonical Documentation Index.
+3. Append README.md § 18 (PS-04 Wave 4 extension summary + integration points).
+4. Append PRD.md § 24 (PS-04 product requirements: personas, functional requirements, non-functional requirements, acceptance criteria).
+5. Append TRD.md § 24 (Wave 4 technical contracts: Rank 22–24 I/O contracts, Rank 14 integration, legal safeguards).
+6. Run read-only link & hygiene audit: all relative links resolve to files on disk; zero placeholders; pre-existing files intact; no `.py`/`.ts`/`.js`/`pyproject.toml`/`alembic.ini`/test changes; no git mutations.
+
+**Exit criterion:** Final audit report shows 100% link resolution and zero placeholders; all pre-existing files verified intact.
+
+### 27.3 Deliverables
+
+- `docs/INDEX.md` — canonical authority map, 24-rank registry in 4 waves, master dataflow Mermaid diagram, statutory traceability matrix.
+- README.md § 11 INDEX.md link + § 18 PS-04 extension.
+- PRD.md § 24 PS-04 product requirements.
+- TRD.md § 24 Wave 4 technical contracts.
+
+### 27.4 Acceptance gates
+
+- **Gate A:** 24 rank folders × 4 `.md` files = 96 files present on disk.
+- **Gate B:** every relative link in `docs/INDEX.md`, README.md § 11, README.md § 18, PRD.md § 24, TRD.md § 24 resolves to a real file.
+- **Gate C:** zero `TODO`, `TBD`, `...`, or incomplete-section-marker tokens in new or edited docs.
+- **Gate D:** no `.py`, `.ts`, `.js`, `pyproject.toml`, `alembic.ini`, or test file created/modified/deleted; no git commit/push/rm/PR executed.
+
 
